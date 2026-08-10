@@ -97,6 +97,16 @@
         <!-- Archive List -->
         <div class="border-t border-gray-300 flex flex-col" id="archive-list">
           
+          <!-- Column Headers -->
+          <div class="border-b border-black py-2 px-1 flex flex-col sm:flex-row items-baseline sm:items-center gap-2 sm:gap-6 text-gray-500 font-bold">
+            <div class="flex gap-4 sm:w-32 flex-shrink-0">
+              <span class="w-10">Index</span>
+              <span>Year</span>
+            </div>
+            <div class="flex-grow">Title</div>
+            <div class="sm:w-48 flex-shrink-0 sm:text-right">Stack</div>
+          </div>
+
           <!-- Item 1: arsip-po -->
           <article class="archive-row border-b border-gray-300 py-2 px-1 flex flex-col sm:flex-row items-baseline sm:items-center gap-2 sm:gap-6 hover:bg-gray-50 transition-colors" data-category="web">
             <div class="flex text-gray-500 gap-4 sm:w-32 flex-shrink-0">
@@ -202,13 +212,13 @@
         breadcrumbNav.innerHTML = `
           <button id="nav-home" class="nav-btn active text-blue-600 hover:underline font-bold" onclick="showSection('home')">Home</button>
           <span class="mx-1">/</span>
-          <button id="nav-project" class="nav-btn text-blue-600 hover:underline" onclick="showSection('project')">Project</button>
+          <button id="nav-project" class="nav-btn text-gray-500 hover:none cursor-default" style="text-decoration: none !important; font-weight: normal !important;" onclick="showSection('project')">Project</button>
         `;
         document.getElementById('section-home').classList.remove('hidden');
         document.getElementById('section-project').classList.add('hidden');
         document.getElementById('section-subtitle').innerText = 'Home / Profile';
       } else {
-        // Update breadcrumb navigation UI: dead/gray home link (or button to go back), Active project text
+        // Update breadcrumb navigation UI: Active project text
         breadcrumbNav.innerHTML = `
           <button id="nav-home" class="nav-btn text-blue-600 hover:underline" onclick="showSection('home')">Home</button>
           <span class="mx-1">/</span>
