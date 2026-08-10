@@ -43,7 +43,7 @@
       <nav class="mb-6 text-gray-500">
         <button id="nav-home" class="nav-btn active text-blue-600 hover:underline" onclick="showSection('home')">Home</button>
         <span class="mx-1">/</span>
-        <button id="nav-portfolio" class="nav-btn text-blue-600 hover:underline" onclick="showSection('portfolio')">Portfolio</button>
+        <button id="nav-project" class="nav-btn text-blue-600 hover:underline" onclick="showSection('project')">Project</button>
       </nav>
       <h1 class="text-2xl font-bold mb-1">anoelabs.dev</h1>
       <p id="section-subtitle" class="text-gray-600">Home / Profile</p>
@@ -57,10 +57,9 @@
         <div>
           <h2 class="text-lg font-bold mb-2">[PROFILE]</h2>
           <p class="text-justify leading-relaxed max-w-3xl">
-            Saya adalah lulusan Teknik Informatika dengan fokus pada Rekayasa Perangkat Lunak. 
-            Sangat antusias terhadap kecerdasan buatan (Artificial Intelligence), keamanan siber (Cybersecurity), 
-            isu sosial, serta filsafat teknologi. Senang mengeksplorasi bagaimana teknologi memengaruhi dunia 
-            dan bagaimana penerapannya dapat digunakan untuk menyelesaikan tantangan nyata secara adaptif.
+            I am a Computer Science graduate specializing in Software Engineering. 
+            I am highly enthusiastic about Artificial Intelligence, Cybersecurity, social issues, and the philosophy of technology. 
+            I enjoy exploring how technology impacts our society and how to practically apply it to solve real-world challenges adaptively.
           </p>
         </div>
 
@@ -85,13 +84,13 @@
 
         <div class="pt-6">
           <p class="text-gray-500">
-            * Silakan klik menu <button class="text-blue-600 hover:underline font-bold" onclick="showSection('portfolio')">Portfolio</button> di atas untuk melihat riwayat arsip proyek yang dikerjakan.
+            * Please navigate to the <button class="text-blue-600 hover:underline font-bold" onclick="showSection('project')">Project</button> menu above to view my archived repositories and works.
           </p>
         </div>
       </section>
 
-      <!-- SECTION: PORTFOLIO -->
-      <section id="section-portfolio" class="hidden space-y-6">
+      <!-- SECTION: PROJECT -->
+      <section id="section-project" class="hidden space-y-6">
         <!-- Filter Bar -->
         <div class="mb-6 flex flex-wrap gap-4 items-center">
           <span class="font-bold">Filter:</span>
@@ -115,7 +114,7 @@
           <!-- Item 1: arsip-po -->
           <article class="archive-row border-b border-gray-300 py-2 px-1 flex flex-col sm:flex-row items-baseline sm:items-center gap-2 sm:gap-6 hover:bg-gray-50 transition-colors" data-category="web">
             <div class="flex text-gray-500 gap-4 sm:w-32 flex-shrink-0">
-              <span class="w-10">#007</span>
+              <span class="w-10">#008</span>
               <span>2026</span>
             </div>
             <a class="text-blue-600 hover:underline font-bold flex-grow truncate block" href="https://github.com/rifalarf/arsip-po" target="_blank">Sistem Arsip Purchase Order (arsip-po)</a>
@@ -125,7 +124,7 @@
           <!-- Item 2: procurement-tracker-frontend -->
           <article class="archive-row border-b border-gray-300 py-2 px-1 flex flex-col sm:flex-row items-baseline sm:items-center gap-2 sm:gap-6 hover:bg-gray-50 transition-colors" data-category="web">
             <div class="flex text-gray-500 gap-4 sm:w-32 flex-shrink-0">
-              <span class="w-10">#006</span>
+              <span class="w-10">#007</span>
               <span>2026</span>
             </div>
             <a class="text-blue-600 hover:underline font-bold flex-grow truncate block" href="https://github.com/rifalarf/procurement-tracker-frontend" target="_blank">Procurement Tracker (Frontend)</a>
@@ -135,7 +134,7 @@
           <!-- Item 3: procurement-tracker-backend -->
           <article class="archive-row border-b border-gray-300 py-2 px-1 flex flex-col sm:flex-row items-baseline sm:items-center gap-2 sm:gap-6 hover:bg-gray-50 transition-colors" data-category="web">
             <div class="flex text-gray-500 gap-4 sm:w-32 flex-shrink-0">
-              <span class="w-10">#005</span>
+              <span class="w-10">#006</span>
               <span>2026</span>
             </div>
             <a class="text-blue-600 hover:underline font-bold flex-grow truncate block" href="https://github.com/rifalarf/procurement-tracker-backend" target="_blank">Procurement Tracker (Backend)</a>
@@ -145,14 +144,24 @@
           <!-- Item 4: dcs_agreemusik -->
           <article class="archive-row border-b border-gray-300 py-2 px-1 flex flex-col sm:flex-row items-baseline sm:items-center gap-2 sm:gap-6 hover:bg-gray-50 transition-colors" data-category="web">
             <div class="flex text-gray-500 gap-4 sm:w-32 flex-shrink-0">
-              <span class="w-10">#004</span>
+              <span class="w-10">#005</span>
               <span>2025</span>
             </div>
             <a class="text-blue-600 hover:underline font-bold flex-grow truncate block" href="https://github.com/rifalarf/dcs_agreemusik" target="_blank">Digital Certificate Signer (dcs_agreemusik)</a>
             <div class="text-gray-600 sm:w-48 flex-shrink-0 truncate sm:text-right">Flask, ECDSA Kripto, Pyzbar</div>
           </article>
 
-          <!-- Item 5: printdavan_web -->
+          <!-- Item 5: uanq -->
+          <article class="archive-row border-b border-gray-300 py-2 px-1 flex flex-col sm:flex-row items-baseline sm:items-center gap-2 sm:gap-6 hover:bg-gray-50 transition-colors" data-category="cli">
+            <div class="flex text-gray-500 gap-4 sm:w-32 flex-shrink-0">
+              <span class="w-10">#004</span>
+              <span>2024</span>
+            </div>
+            <a class="text-blue-600 hover:underline font-bold flex-grow truncate block" href="https://github.com/rifalarf/uanq" target="_blank">uanq (Financial CLI & Reporting)</a>
+            <div class="text-gray-600 sm:w-48 flex-shrink-0 truncate sm:text-right">Dart, Console Spreadsheet</div>
+          </article>
+
+          <!-- Item 6: printdavan_web -->
           <article class="archive-row border-b border-gray-300 py-2 px-1 flex flex-col sm:flex-row items-baseline sm:items-center gap-2 sm:gap-6 hover:bg-gray-50 transition-colors" data-category="web">
             <div class="flex text-gray-500 gap-4 sm:w-32 flex-shrink-0">
               <span class="w-10">#003</span>
@@ -162,7 +171,7 @@
             <div class="text-gray-600 sm:w-48 flex-shrink-0 truncate sm:text-right">HTML, Bootstrap, SwiperJS</div>
           </article>
 
-          <!-- Item 6: octa-craft -->
+          <!-- Item 7: octa-craft -->
           <article class="archive-row border-b border-gray-300 py-2 px-1 flex flex-col sm:flex-row items-baseline sm:items-center gap-2 sm:gap-6 hover:bg-gray-50 transition-colors" data-category="web">
             <div class="flex text-gray-500 gap-4 sm:w-32 flex-shrink-0">
               <span class="w-10">#002</span>
@@ -172,7 +181,7 @@
             <div class="text-gray-600 sm:w-48 flex-shrink-0 truncate sm:text-right">HTML, Bootstrap, AOS</div>
           </article>
 
-          <!-- Item 7: gis-catering -->
+          <!-- Item 8: gis-catering -->
           <article class="archive-row border-b border-gray-300 py-2 px-1 flex flex-col sm:flex-row items-baseline sm:items-center gap-2 sm:gap-6 hover:bg-gray-50 transition-colors" data-category="web">
             <div class="flex text-gray-500 gap-4 sm:w-32 flex-shrink-0">
               <span class="w-10">#001</span>
@@ -209,12 +218,12 @@
       // Toggle visible section
       if (section === 'home') {
         document.getElementById('section-home').classList.remove('hidden');
-        document.getElementById('section-portfolio').classList.add('hidden');
+        document.getElementById('section-project').classList.add('hidden');
         document.getElementById('section-subtitle').innerText = 'Home / Profile';
       } else {
         document.getElementById('section-home').classList.add('hidden');
-        document.getElementById('section-portfolio').classList.remove('hidden');
-        document.getElementById('section-subtitle').innerText = 'Archive / Portfolio';
+        document.getElementById('section-project').classList.remove('hidden');
+        document.getElementById('section-subtitle').innerText = 'Archive / Project';
       }
     }
 
