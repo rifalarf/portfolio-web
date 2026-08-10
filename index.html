@@ -24,16 +24,6 @@
       background-color: #ffffff;
       color: #000000;
     }
-    
-    .nav-btn.active {
-      font-weight: bold;
-      text-decoration: underline;
-    }
-
-    .filter-btn.active {
-      font-weight: bold;
-      text-decoration: underline;
-    }
   </style>
 </head>
 <body class="font-mono text-sm antialiased min-h-screen p-4 md:p-8 max-w-5xl mx-auto flex flex-col justify-between">
@@ -41,19 +31,17 @@
     <!-- Breadcrumb & Header -->
     <header class="mb-8">
       <nav class="mb-6 text-gray-500">
-        <button id="nav-home" class="nav-btn active text-blue-600 hover:underline" onclick="showSection('home')">Home</button>
-        <span class="mx-1">/</span>
-        <span id="nav-project-text" class="text-gray-500">Project</span>
+        Home / Project
       </nav>
       <h1 class="text-2xl font-bold mb-1">anoelabs.dev</h1>
-      <p id="section-subtitle" class="text-gray-600">Home / Profile</p>
+      <p class="text-gray-600">Home / Profile</p>
     </header>
 
     <!-- Main Content -->
-    <main class="border-t border-black pt-6">
+    <main class="border-t border-black pt-6 space-y-8">
       
-      <!-- SECTION: HOME -->
-      <section id="section-home" class="space-y-6">
+      <!-- SECTION: PROFILE -->
+      <section class="space-y-6">
         <div>
           <h2 class="text-lg font-bold mb-2">[PROFILE]</h2>
           <p class="text-justify leading-relaxed max-w-3xl">
@@ -63,39 +51,22 @@
           </p>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4">
-          <div>
-            <h3 class="font-bold mb-2">[CONTACT & LINKS]</h3>
-            <ul class="space-y-1">
-              <li>Email: <a href="mailto:rifalarrr@gmail.com" class="text-blue-600 hover:underline">rifalarrr@gmail.com</a></li>
-              <li>GitHub: <a href="https://github.com/rifalarf" target="_blank" class="text-blue-600 hover:underline">github.com/rifalarf</a></li>
-              <li>LinkedIn: <a href="https://www.linkedin.com/in/rifalarf/" target="_blank" class="text-blue-600 hover:underline">linkedin.com/in/rifalarf</a></li>
-            </ul>
-          </div>
+        <div class="pt-2">
+          <h3 class="font-bold mb-2">[CONTACT & LINKS]</h3>
+          <ul class="space-y-1">
+            <li>Email: <a href="mailto:rifalarrr@gmail.com" class="text-blue-600 hover:underline">rifalarrr@gmail.com</a></li>
+            <li>GitHub: <a href="https://github.com/rifalarf" target="_blank" class="text-blue-600 hover:underline">github.com/rifalarf</a></li>
+            <li>LinkedIn: <a href="https://www.linkedin.com/in/rifalarf/" target="_blank" class="text-blue-600 hover:underline">linkedin.com/in/rifalarf</a></li>
+          </ul>
         </div>
       </section>
 
-      <!-- SECTION: PROJECT -->
-      <section id="section-project" class="hidden space-y-6">
-        <!-- Filter Bar -->
-        <div class="mb-6 flex flex-wrap gap-4 items-center">
-          <span class="font-bold">Filter:</span>
-          <button class="filter-btn active text-blue-600 hover:underline" onclick="filterArchive('all', this)">
-            [ALL]
-          </button>
-          <button class="filter-btn text-blue-600 hover:underline" onclick="filterArchive('web', this)">
-            [WEB]
-          </button>
-          <button class="filter-btn text-blue-600 hover:underline" onclick="filterArchive('cli', this)">
-            [CLI]
-          </button>
-          <button class="filter-btn text-blue-600 hover:underline" onclick="filterArchive('hardware', this)">
-            [HARDWARE]
-          </button>
-        </div>
+      <!-- SECTION: PROJECTS -->
+      <section class="space-y-4 pt-6 border-t border-gray-200">
+        <h2 class="text-lg font-bold">[PROJECTS]</h2>
 
         <!-- Archive List -->
-        <div class="border-t border-gray-300 flex flex-col" id="archive-list">
+        <div class="flex flex-col" id="archive-list">
           
           <!-- Column Headers -->
           <div class="border-b border-black py-2 px-1 flex flex-col sm:flex-row items-baseline sm:items-center gap-2 sm:gap-6 text-gray-500 font-bold">
@@ -186,11 +157,6 @@
             <a class="text-blue-600 hover:underline font-bold flex-grow truncate block" href="https://github.com/rifalarf/gis-catering" target="_blank">GIS Catering Service</a>
             <div class="text-gray-600 sm:w-48 flex-shrink-0 truncate sm:text-right">HTML, CSS, Map Integration</div>
           </article>
-
-          <!-- Empty State -->
-          <div class="hidden border-b border-gray-300 py-6 px-1 text-center text-gray-500" id="empty-state">
-            NO ARTIFACTS MATCH THIS QUERY.
-          </div>
         </div>
       </section>
 
@@ -202,62 +168,5 @@
     <span>© 2026 anoelabs.dev</span>
     <span>Powered by GitHub Pages</span>
   </footer>
-
-  <script>
-    function showSection(section) {
-      const breadcrumbNav = document.querySelector('nav');
-      
-      if (section === 'home') {
-        // Update breadcrumb navigation UI: Active home button, dead/gray project link
-        breadcrumbNav.innerHTML = `
-          <button id="nav-home" class="nav-btn active text-blue-600 hover:underline font-bold" onclick="showSection('home')">Home</button>
-          <span class="mx-1">/</span>
-          <button id="nav-project" class="nav-btn text-gray-500 hover:none cursor-default" style="text-decoration: none !important; font-weight: normal !important;" onclick="showSection('project')">Project</button>
-        `;
-        document.getElementById('section-home').classList.remove('hidden');
-        document.getElementById('section-project').classList.add('hidden');
-        document.getElementById('section-subtitle').innerText = 'Home / Profile';
-      } else {
-        // Update breadcrumb navigation UI: Active project text
-        breadcrumbNav.innerHTML = `
-          <button id="nav-home" class="nav-btn text-blue-600 hover:underline" onclick="showSection('home')">Home</button>
-          <span class="mx-1">/</span>
-          <span id="nav-project-text" class="text-black font-bold">Project</span>
-        `;
-        document.getElementById('section-home').classList.add('hidden');
-        document.getElementById('section-project').classList.remove('hidden');
-        document.getElementById('section-subtitle').innerText = 'Archive / Project';
-      }
-    }
-
-    function filterArchive(category, btn) {
-      // Update active button state
-      document.querySelectorAll('.filter-btn').forEach(b => {
-        b.classList.remove('active');
-      });
-      btn.classList.add('active');
-
-      // Filter rows
-      const rows = document.querySelectorAll('.archive-row');
-      let visibleCount = 0;
-      
-      rows.forEach(row => {
-        if (category === 'all' || row.dataset.category === category) {
-          row.style.display = '';
-          visibleCount++;
-        } else {
-          row.style.display = 'none';
-        }
-      });
-
-      // Show/hide empty state
-      const emptyState = document.getElementById('empty-state');
-      if (visibleCount === 0) {
-        emptyState.classList.remove('hidden');
-      } else {
-        emptyState.classList.add('hidden');
-      }
-    }
-  </script>
 </body>
 </html>
