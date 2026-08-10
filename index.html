@@ -43,7 +43,7 @@
       <nav class="mb-6 text-gray-500">
         <button id="nav-home" class="nav-btn active text-blue-600 hover:underline" onclick="showSection('home')">Home</button>
         <span class="mx-1">/</span>
-        <button id="nav-project" class="nav-btn text-blue-600 hover:underline" onclick="showSection('project')">Project</button>
+        <span id="nav-project-text" class="text-gray-500">Project</span>
       </nav>
       <h1 class="text-2xl font-bold mb-1">anoelabs.dev</h1>
       <p id="section-subtitle" class="text-gray-600">Home / Profile</p>
@@ -72,20 +72,6 @@
               <li>LinkedIn: <a href="https://www.linkedin.com/in/rifalarf/" target="_blank" class="text-blue-600 hover:underline">linkedin.com/in/rifalarf</a></li>
             </ul>
           </div>
-          <div>
-            <h3 class="font-bold mb-2">[EXPERIENCE & HIGHLIGHTS]</h3>
-            <ul class="space-y-1 text-gray-700">
-              <li>• Cloud Computing Graduate at Bangkit Academy (by Google, GoTo, Tokopedia, Traveloka)</li>
-              <li>• Intern Software Engineer at PT Pupuk Kujang Cikampek</li>
-              <li>• Specialized in Full-Stack Web Development & API Engineering</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="pt-6">
-          <p class="text-gray-500">
-            * Please navigate to the <button class="text-blue-600 hover:underline font-bold" onclick="showSection('project')">Project</button> menu above to view my archived repositories and works.
-          </p>
         </div>
       </section>
 
@@ -209,18 +195,25 @@
 
   <script>
     function showSection(section) {
-      // Toggle active link
-      document.querySelectorAll('.nav-btn').forEach(btn => {
-        btn.classList.remove('active');
-      });
-      document.getElementById('nav-' + section).classList.add('active');
-
-      // Toggle visible section
+      const breadcrumbNav = document.querySelector('nav');
+      
       if (section === 'home') {
+        // Update breadcrumb navigation UI: Active home button, dead/gray project link
+        breadcrumbNav.innerHTML = `
+          <button id="nav-home" class="nav-btn active text-blue-600 hover:underline font-bold" onclick="showSection('home')">Home</button>
+          <span class="mx-1">/</span>
+          <button id="nav-project" class="nav-btn text-blue-600 hover:underline" onclick="showSection('project')">Project</button>
+        `;
         document.getElementById('section-home').classList.remove('hidden');
         document.getElementById('section-project').classList.add('hidden');
         document.getElementById('section-subtitle').innerText = 'Home / Profile';
       } else {
+        // Update breadcrumb navigation UI: dead/gray home link (or button to go back), Active project text
+        breadcrumbNav.innerHTML = `
+          <button id="nav-home" class="nav-btn text-blue-600 hover:underline" onclick="showSection('home')">Home</button>
+          <span class="mx-1">/</span>
+          <span id="nav-project-text" class="text-black font-bold">Project</span>
+        `;
         document.getElementById('section-home').classList.add('hidden');
         document.getElementById('section-project').classList.remove('hidden');
         document.getElementById('section-subtitle').innerText = 'Archive / Project';
