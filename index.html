@@ -28,11 +28,8 @@
 </head>
 <body class="font-mono text-sm antialiased min-h-screen p-4 md:p-8 max-w-5xl mx-auto flex flex-col justify-between">
   <div>
-    <!-- Breadcrumb & Header -->
+    <!-- Header -->
     <header class="mb-8">
-      <nav class="mb-6 text-gray-500">
-        Home / Project
-      </nav>
       <h1 class="text-2xl font-bold mb-1">anoelabs.dev</h1>
       <p class="text-gray-600">Home / Profile</p>
     </header>
@@ -45,9 +42,8 @@
         <div>
           <h2 class="text-lg font-bold mb-2">[PROFILE]</h2>
           <p class="text-justify leading-relaxed max-w-3xl">
-            I am a Computer Science graduate specializing in Software Engineering. 
-            I am highly enthusiastic about Artificial Intelligence, Cybersecurity, social issues, and the philosophy of technology. 
-            I enjoy exploring how technology impacts our society and how to practically apply it to solve real-world challenges adaptively.
+            Software engineer focusing on clean code, web platforms, and practical applications. 
+            Interested in AI capabilities, systems, security, and technology's role in society.
           </p>
         </div>
 
@@ -68,8 +64,8 @@
         <!-- Archive List -->
         <div class="flex flex-col" id="archive-list">
           
-          <!-- Column Headers -->
-          <div class="border-b border-black py-2 px-1 flex flex-col sm:flex-row items-baseline sm:items-center gap-2 sm:gap-6 text-gray-500 font-bold">
+          <!-- Column Headers (Hidden on small mobile view, aligned via CSS layout grid/flex on sm screen) -->
+          <div class="border-b border-black py-2 px-1 hidden sm:flex flex-row items-center gap-6 text-gray-500 font-bold">
             <div class="flex gap-4 sm:w-32 flex-shrink-0">
               <span class="w-10">Index</span>
               <span>Year</span>
@@ -79,7 +75,7 @@
           </div>
 
           <!-- Item 1: arsip-po -->
-          <article class="archive-row border-b border-gray-300 py-2 px-1 flex flex-col sm:flex-row items-baseline sm:items-center gap-2 sm:gap-6 hover:bg-gray-50 transition-colors" data-category="web">
+          <article class="archive-row border-b border-gray-300 py-2 px-1 flex flex-col sm:flex-row items-baseline sm:items-center gap-2 sm:gap-6 hover:bg-gray-50 transition-colors">
             <div class="flex text-gray-500 gap-4 sm:w-32 flex-shrink-0">
               <span class="w-10">#008</span>
               <span>2026</span>
@@ -89,7 +85,7 @@
           </article>
 
           <!-- Item 2: procurement-tracker-frontend -->
-          <article class="archive-row border-b border-gray-300 py-2 px-1 flex flex-col sm:flex-row items-baseline sm:items-center gap-2 sm:gap-6 hover:bg-gray-50 transition-colors" data-category="web">
+          <article class="archive-row border-b border-gray-300 py-2 px-1 flex flex-col sm:flex-row items-baseline sm:items-center gap-2 sm:gap-6 hover:bg-gray-50 transition-colors">
             <div class="flex text-gray-500 gap-4 sm:w-32 flex-shrink-0">
               <span class="w-10">#007</span>
               <span>2026</span>
@@ -99,7 +95,7 @@
           </article>
 
           <!-- Item 3: procurement-tracker-backend -->
-          <article class="archive-row border-b border-gray-300 py-2 px-1 flex flex-col sm:flex-row items-baseline sm:items-center gap-2 sm:gap-6 hover:bg-gray-50 transition-colors" data-category="web">
+          <article class="archive-row border-b border-gray-300 py-2 px-1 flex flex-col sm:flex-row items-baseline sm:items-center gap-2 sm:gap-6 hover:bg-gray-50 transition-colors">
             <div class="flex text-gray-500 gap-4 sm:w-32 flex-shrink-0">
               <span class="w-10">#006</span>
               <span>2026</span>
@@ -109,7 +105,7 @@
           </article>
 
           <!-- Item 4: dcs_agreemusik -->
-          <article class="archive-row border-b border-gray-300 py-2 px-1 flex flex-col sm:flex-row items-baseline sm:items-center gap-2 sm:gap-6 hover:bg-gray-50 transition-colors" data-category="web">
+          <article class="archive-row border-b border-gray-300 py-2 px-1 flex flex-col sm:flex-row items-baseline sm:items-center gap-2 sm:gap-6 hover:bg-gray-50 transition-colors">
             <div class="flex text-gray-500 gap-4 sm:w-32 flex-shrink-0">
               <span class="w-10">#005</span>
               <span>2025</span>
@@ -119,7 +115,7 @@
           </article>
 
           <!-- Item 5: uanq -->
-          <article class="archive-row border-b border-gray-300 py-2 px-1 flex flex-col sm:flex-row items-baseline sm:items-center gap-2 sm:gap-6 hover:bg-gray-50 transition-colors" data-category="cli">
+          <article class="archive-row border-b border-gray-300 py-2 px-1 flex flex-col sm:flex-row items-baseline sm:items-center gap-2 sm:gap-6 hover:bg-gray-50 transition-colors">
             <div class="flex text-gray-500 gap-4 sm:w-32 flex-shrink-0">
               <span class="w-10">#004</span>
               <span>2024</span>
@@ -129,7 +125,7 @@
           </article>
 
           <!-- Item 6: printdavan_web -->
-          <article class="archive-row border-b border-gray-300 py-2 px-1 flex flex-col sm:flex-row items-baseline sm:items-center gap-2 sm:gap-6 hover:bg-gray-50 transition-colors" data-category="web">
+          <article class="archive-row border-b border-gray-300 py-2 px-1 flex flex-col sm:flex-row items-baseline sm:items-center gap-2 sm:gap-6 hover:bg-gray-50 transition-colors">
             <div class="flex text-gray-500 gap-4 sm:w-32 flex-shrink-0">
               <span class="w-10">#003</span>
               <span>2025</span>
@@ -139,7 +135,7 @@
           </article>
 
           <!-- Item 7: octa-craft -->
-          <article class="archive-row border-b border-gray-300 py-2 px-1 flex flex-col sm:flex-row items-baseline sm:items-center gap-2 sm:gap-6 hover:bg-gray-50 transition-colors" data-category="web">
+          <article class="archive-row border-b border-gray-300 py-2 px-1 flex flex-col sm:flex-row items-baseline sm:items-center gap-2 sm:gap-6 hover:bg-gray-50 transition-colors">
             <div class="flex text-gray-500 gap-4 sm:w-32 flex-shrink-0">
               <span class="w-10">#002</span>
               <span>2024</span>
@@ -149,7 +145,7 @@
           </article>
 
           <!-- Item 8: gis-catering -->
-          <article class="archive-row border-b border-gray-300 py-2 px-1 flex flex-col sm:flex-row items-baseline sm:items-center gap-2 sm:gap-6 hover:bg-gray-50 transition-colors" data-category="web">
+          <article class="archive-row border-b border-gray-300 py-2 px-1 flex flex-col sm:flex-row items-baseline sm:items-center gap-2 sm:gap-6 hover:bg-gray-50 transition-colors">
             <div class="flex text-gray-500 gap-4 sm:w-32 flex-shrink-0">
               <span class="w-10">#001</span>
               <span>2024</span>
