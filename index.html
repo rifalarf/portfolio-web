@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8"/>
   <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-  <title>Archive - anoelabs.dev</title>
+  <title>anoelabs.dev</title>
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <link href="https://fonts.googleapis.com" rel="preconnect"/>
   <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
@@ -25,131 +25,199 @@
       color: #000000;
     }
     
+    .nav-btn.active {
+      font-weight: bold;
+      text-decoration: underline;
+    }
+
     .filter-btn.active {
       font-weight: bold;
       text-decoration: underline;
     }
   </style>
 </head>
-<body class="font-mono text-sm antialiased min-h-screen p-4 md:p-8 max-w-5xl mx-auto">
-  <!-- Breadcrumb & Header -->
-  <header class="mb-8">
-    <nav class="mb-6 text-gray-500">
-      <a class="hover:underline text-blue-600" href="#">Home</a> / Portfolio
-    </nav>
-    <h1 class="text-2xl font-bold mb-1">anoelabs.dev</h1>
-    <p class="text-gray-600">Archive / Portfolio</p>
-  </header>
+<body class="font-mono text-sm antialiased min-h-screen p-4 md:p-8 max-w-5xl mx-auto flex flex-col justify-between">
+  <div>
+    <!-- Breadcrumb & Header -->
+    <header class="mb-8">
+      <nav class="mb-6 text-gray-500">
+        <button id="nav-home" class="nav-btn active text-blue-600 hover:underline" onclick="showSection('home')">Home</button>
+        <span class="mx-1">/</span>
+        <button id="nav-portfolio" class="nav-btn text-blue-600 hover:underline" onclick="showSection('portfolio')">Portfolio</button>
+      </nav>
+      <h1 class="text-2xl font-bold mb-1">anoelabs.dev</h1>
+      <p id="section-subtitle" class="text-gray-600">Home / Profile</p>
+    </header>
 
-  <!-- Main Content -->
-  <main>
-    <!-- Filter Bar -->
-    <div class="mb-6 flex flex-wrap gap-4 items-center">
-      <span class="font-bold">Filter:</span>
-      <button class="filter-btn active text-blue-600 hover:underline" onclick="filterArchive('all', this)">
-        [ALL]
-      </button>
-      <button class="filter-btn text-blue-600 hover:underline" onclick="filterArchive('web', this)">
-        [WEB]
-      </button>
-      <button class="filter-btn text-blue-600 hover:underline" onclick="filterArchive('cli', this)">
-        [CLI]
-      </button>
-      <button class="filter-btn text-blue-600 hover:underline" onclick="filterArchive('hardware', this)">
-        [HARDWARE]
-      </button>
-    </div>
-
-    <!-- Archive List -->
-    <div class="border-t border-black flex flex-col" id="archive-list">
-      <!-- Item 1: Zenith CLI -->
-      <article class="archive-row border-b border-gray-300 py-2 px-1 flex flex-col sm:flex-row items-baseline sm:items-center gap-2 sm:gap-6 hover:bg-gray-50 transition-colors" data-category="cli">
-        <div class="flex text-gray-500 gap-4 sm:w-32 flex-shrink-0">
-          <span class="w-10">#008</span>
-          <span>2026</span>
+    <!-- Main Content -->
+    <main class="border-t border-black pt-6">
+      
+      <!-- SECTION: HOME -->
+      <section id="section-home" class="space-y-6">
+        <div>
+          <h2 class="text-lg font-bold mb-2">[PROFILE]</h2>
+          <p class="text-justify leading-relaxed max-w-3xl">
+            Saya adalah lulusan Teknik Informatika dengan fokus pada Rekayasa Perangkat Lunak. 
+            Sangat antusias terhadap kecerdasan buatan (Artificial Intelligence), keamanan siber (Cybersecurity), 
+            isu sosial, serta filsafat teknologi. Senang mengeksplorasi bagaimana teknologi memengaruhi dunia 
+            dan bagaimana penerapannya dapat digunakan untuk menyelesaikan tantangan nyata secara adaptif.
+          </p>
         </div>
-        <a class="text-blue-600 hover:underline font-bold flex-grow truncate block" href="https://github.com/rifalarf/zenith-cli" target="_blank">Zenith CLI (Kujang Zenith AI Wrapper)</a>
-        <div class="text-gray-600 sm:w-48 flex-shrink-0 truncate sm:text-right">Python, Click, AI Agent</div>
-      </article>
 
-      <!-- Item 2: Arsip PO -->
-      <article class="archive-row border-b border-gray-300 py-2 px-1 flex flex-col sm:flex-row items-baseline sm:items-center gap-2 sm:gap-6 hover:bg-gray-50 transition-colors" data-category="web">
-        <div class="flex text-gray-500 gap-4 sm:w-32 flex-shrink-0">
-          <span class="w-10">#007</span>
-          <span>2026</span>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4">
+          <div>
+            <h3 class="font-bold mb-2">[CONTACT & LINKS]</h3>
+            <ul class="space-y-1">
+              <li>Email: <a href="mailto:rifalarrr@gmail.com" class="text-blue-600 hover:underline">rifalarrr@gmail.com</a></li>
+              <li>GitHub: <a href="https://github.com/rifalarf" target="_blank" class="text-blue-600 hover:underline">github.com/rifalarf</a></li>
+              <li>LinkedIn: <a href="https://www.linkedin.com/in/rifalarf/" target="_blank" class="text-blue-600 hover:underline">linkedin.com/in/rifalarf</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="font-bold mb-2">[EXPERIENCE & HIGHLIGHTS]</h3>
+            <ul class="space-y-1 text-gray-700">
+              <li>• Cloud Computing Graduate at Bangkit Academy (by Google, GoTo, Tokopedia, Traveloka)</li>
+              <li>• Intern Software Engineer at PT Pupuk Kujang Cikampek</li>
+              <li>• Specialized in Full-Stack Web Development & API Engineering</li>
+            </ul>
+          </div>
         </div>
-        <a class="text-blue-600 hover:underline font-bold flex-grow truncate block" href="https://github.com/rifalarf/arsip-po" target="_blank">Sistem Arsip Purchase Order</a>
-        <div class="text-gray-600 sm:w-48 flex-shrink-0 truncate sm:text-right">React, TypeScript, Supabase</div>
-      </article>
 
-      <!-- Item 3: xtweet -->
-      <article class="archive-row border-b border-gray-300 py-2 px-1 flex flex-col sm:flex-row items-baseline sm:items-center gap-2 sm:gap-6 hover:bg-gray-50 transition-colors" data-category="web">
-        <div class="flex text-gray-500 gap-4 sm:w-32 flex-shrink-0">
-          <span class="w-10">#006</span>
-          <span>2026</span>
+        <div class="pt-6">
+          <p class="text-gray-500">
+            * Silakan klik menu <button class="text-blue-600 hover:underline font-bold" onclick="showSection('portfolio')">Portfolio</button> di atas untuk melihat riwayat arsip proyek yang dikerjakan.
+          </p>
         </div>
-        <a class="text-blue-600 hover:underline font-bold flex-grow truncate block" href="https://github.com/rifalarf/xtweet" target="_blank">xtweet (Twitter Gemini Auto-Post)</a>
-        <div class="text-gray-600 sm:w-48 flex-shrink-0 truncate sm:text-right">Streamlit, Gemini API, X API</div>
-      </article>
+      </section>
 
-      <!-- Item 4: Procurement Tracker -->
-      <article class="archive-row border-b border-gray-300 py-2 px-1 flex flex-col sm:flex-row items-baseline sm:items-center gap-2 sm:gap-6 hover:bg-gray-50 transition-colors" data-category="web">
-        <div class="flex text-gray-500 gap-4 sm:w-32 flex-shrink-0">
-          <span class="w-10">#005</span>
-          <span>2025</span>
+      <!-- SECTION: PORTFOLIO -->
+      <section id="section-portfolio" class="hidden space-y-6">
+        <!-- Filter Bar -->
+        <div class="mb-6 flex flex-wrap gap-4 items-center">
+          <span class="font-bold">Filter:</span>
+          <button class="filter-btn active text-blue-600 hover:underline" onclick="filterArchive('all', this)">
+            [ALL]
+          </button>
+          <button class="filter-btn text-blue-600 hover:underline" onclick="filterArchive('web', this)">
+            [WEB]
+          </button>
+          <button class="filter-btn text-blue-600 hover:underline" onclick="filterArchive('cli', this)">
+            [CLI]
+          </button>
+          <button class="filter-btn text-blue-600 hover:underline" onclick="filterArchive('hardware', this)">
+            [HARDWARE]
+          </button>
         </div>
-        <a class="text-blue-600 hover:underline font-bold flex-grow truncate block" href="https://github.com/rifalarf/procurement-tracker-frontend" target="_blank">Procurement Tracker App</a>
-        <div class="text-gray-600 sm:w-48 flex-shrink-0 truncate sm:text-right">Vite, Laravel, Tailwind</div>
-      </article>
 
-      <!-- Item 5: Digital Certificate System (dcs_agreemusik) -->
-      <article class="archive-row border-b border-gray-300 py-2 px-1 flex flex-col sm:flex-row items-baseline sm:items-center gap-2 sm:gap-6 hover:bg-gray-50 transition-colors" data-category="web">
-        <div class="flex text-gray-500 gap-4 sm:w-32 flex-shrink-0">
-          <span class="w-10">#004</span>
-          <span>2025</span>
+        <!-- Archive List -->
+        <div class="border-t border-gray-300 flex flex-col" id="archive-list">
+          
+          <!-- Item 1: arsip-po -->
+          <article class="archive-row border-b border-gray-300 py-2 px-1 flex flex-col sm:flex-row items-baseline sm:items-center gap-2 sm:gap-6 hover:bg-gray-50 transition-colors" data-category="web">
+            <div class="flex text-gray-500 gap-4 sm:w-32 flex-shrink-0">
+              <span class="w-10">#007</span>
+              <span>2026</span>
+            </div>
+            <a class="text-blue-600 hover:underline font-bold flex-grow truncate block" href="https://github.com/rifalarf/arsip-po" target="_blank">Sistem Arsip Purchase Order (arsip-po)</a>
+            <div class="text-gray-600 sm:w-48 flex-shrink-0 truncate sm:text-right">React, TypeScript, Supabase</div>
+          </article>
+
+          <!-- Item 2: procurement-tracker-frontend -->
+          <article class="archive-row border-b border-gray-300 py-2 px-1 flex flex-col sm:flex-row items-baseline sm:items-center gap-2 sm:gap-6 hover:bg-gray-50 transition-colors" data-category="web">
+            <div class="flex text-gray-500 gap-4 sm:w-32 flex-shrink-0">
+              <span class="w-10">#006</span>
+              <span>2026</span>
+            </div>
+            <a class="text-blue-600 hover:underline font-bold flex-grow truncate block" href="https://github.com/rifalarf/procurement-tracker-frontend" target="_blank">Procurement Tracker (Frontend)</a>
+            <div class="text-gray-600 sm:w-48 flex-shrink-0 truncate sm:text-right">React, TypeScript, Vite</div>
+          </article>
+
+          <!-- Item 3: procurement-tracker-backend -->
+          <article class="archive-row border-b border-gray-300 py-2 px-1 flex flex-col sm:flex-row items-baseline sm:items-center gap-2 sm:gap-6 hover:bg-gray-50 transition-colors" data-category="web">
+            <div class="flex text-gray-500 gap-4 sm:w-32 flex-shrink-0">
+              <span class="w-10">#005</span>
+              <span>2026</span>
+            </div>
+            <a class="text-blue-600 hover:underline font-bold flex-grow truncate block" href="https://github.com/rifalarf/procurement-tracker-backend" target="_blank">Procurement Tracker (Backend)</a>
+            <div class="text-gray-600 sm:w-48 flex-shrink-0 truncate sm:text-right">Laravel, PHP, REST API</div>
+          </article>
+
+          <!-- Item 4: dcs_agreemusik -->
+          <article class="archive-row border-b border-gray-300 py-2 px-1 flex flex-col sm:flex-row items-baseline sm:items-center gap-2 sm:gap-6 hover:bg-gray-50 transition-colors" data-category="web">
+            <div class="flex text-gray-500 gap-4 sm:w-32 flex-shrink-0">
+              <span class="w-10">#004</span>
+              <span>2025</span>
+            </div>
+            <a class="text-blue-600 hover:underline font-bold flex-grow truncate block" href="https://github.com/rifalarf/dcs_agreemusik" target="_blank">Digital Certificate Signer (dcs_agreemusik)</a>
+            <div class="text-gray-600 sm:w-48 flex-shrink-0 truncate sm:text-right">Flask, ECDSA Kripto, Pyzbar</div>
+          </article>
+
+          <!-- Item 5: printdavan_web -->
+          <article class="archive-row border-b border-gray-300 py-2 px-1 flex flex-col sm:flex-row items-baseline sm:items-center gap-2 sm:gap-6 hover:bg-gray-50 transition-colors" data-category="web">
+            <div class="flex text-gray-500 gap-4 sm:w-32 flex-shrink-0">
+              <span class="w-10">#003</span>
+              <span>2025</span>
+            </div>
+            <a class="text-blue-600 hover:underline font-bold flex-grow truncate block" href="https://github.com/rifalarf/printdavan_web" target="_blank">Printdavan Web Showcase</a>
+            <div class="text-gray-600 sm:w-48 flex-shrink-0 truncate sm:text-right">HTML, Bootstrap, SwiperJS</div>
+          </article>
+
+          <!-- Item 6: octa-craft -->
+          <article class="archive-row border-b border-gray-300 py-2 px-1 flex flex-col sm:flex-row items-baseline sm:items-center gap-2 sm:gap-6 hover:bg-gray-50 transition-colors" data-category="web">
+            <div class="flex text-gray-500 gap-4 sm:w-32 flex-shrink-0">
+              <span class="w-10">#002</span>
+              <span>2024</span>
+            </div>
+            <a class="text-blue-600 hover:underline font-bold flex-grow truncate block" href="https://github.com/rifalarf/octa-craft" target="_blank">Octa Craft Florist Website</a>
+            <div class="text-gray-600 sm:w-48 flex-shrink-0 truncate sm:text-right">HTML, Bootstrap, AOS</div>
+          </article>
+
+          <!-- Item 7: gis-catering -->
+          <article class="archive-row border-b border-gray-300 py-2 px-1 flex flex-col sm:flex-row items-baseline sm:items-center gap-2 sm:gap-6 hover:bg-gray-50 transition-colors" data-category="web">
+            <div class="flex text-gray-500 gap-4 sm:w-32 flex-shrink-0">
+              <span class="w-10">#001</span>
+              <span>2024</span>
+            </div>
+            <a class="text-blue-600 hover:underline font-bold flex-grow truncate block" href="https://github.com/rifalarf/gis-catering" target="_blank">GIS Catering Service</a>
+            <div class="text-gray-600 sm:w-48 flex-shrink-0 truncate sm:text-right">HTML, CSS, Map Integration</div>
+          </article>
+
+          <!-- Empty State -->
+          <div class="hidden border-b border-gray-300 py-6 px-1 text-center text-gray-500" id="empty-state">
+            NO ARTIFACTS MATCH THIS QUERY.
+          </div>
         </div>
-        <a class="text-blue-600 hover:underline font-bold flex-grow truncate block" href="https://github.com/rifalarf/dcs_agreemusik" target="_blank">Digital Certificate Signer</a>
-        <div class="text-gray-600 sm:w-48 flex-shrink-0 truncate sm:text-right">Flask, ECDSA, SQLAlchemy</div>
-      </article>
+      </section>
 
-      <!-- Item 6: Uanq Financial Management -->
-      <article class="archive-row border-b border-gray-300 py-2 px-1 flex flex-col sm:flex-row items-baseline sm:items-center gap-2 sm:gap-6 hover:bg-gray-50 transition-colors" data-category="cli">
-        <div class="flex text-gray-500 gap-4 sm:w-32 flex-shrink-0">
-          <span class="w-10">#003</span>
-          <span>2024</span>
-        </div>
-        <a class="text-blue-600 hover:underline font-bold flex-grow truncate block" href="https://github.com/rifalarf/uanq" target="_blank">uanq (Financial CLI & Reporting)</a>
-        <div class="text-gray-600 sm:w-48 flex-shrink-0 truncate sm:text-right">Dart, Console Spreadsheet</div>
-      </article>
+    </main>
+  </div>
 
-      <!-- Item 7: Octa Craft Bouquet & Florist -->
-      <article class="archive-row border-b border-gray-300 py-2 px-1 flex flex-col sm:flex-row items-baseline sm:items-center gap-2 sm:gap-6 hover:bg-gray-50 transition-colors" data-category="web">
-        <div class="flex text-gray-500 gap-4 sm:w-32 flex-shrink-0">
-          <span class="w-10">#002</span>
-          <span>2024</span>
-        </div>
-        <a class="text-blue-600 hover:underline font-bold flex-grow truncate block" href="https://github.com/rifalarf/octa-craft" target="_blank">Octa Craft Showcase Website</a>
-        <div class="text-gray-600 sm:w-48 flex-shrink-0 truncate sm:text-right">HTML, Bootstrap, SwiperJS</div>
-      </article>
-
-      <!-- Item 8: Pixel 4a 5G Bramble & Mi 4A Custom Recovery -->
-      <article class="archive-row border-b border-gray-300 py-2 px-1 flex flex-col sm:flex-row items-baseline sm:items-center gap-2 sm:gap-6 hover:bg-gray-50 transition-colors" data-category="hardware">
-        <div class="flex text-gray-500 gap-4 sm:w-32 flex-shrink-0">
-          <span class="w-10">#001</span>
-          <span>2024</span>
-        </div>
-        <a class="text-blue-600 hover:underline font-bold flex-grow truncate block" href="#" onclick="alert('Android device restoration, custom TWRP flashing, and data retrieval for Pixel 4a 5G (Bramble) and Xiaomi Mi 4A.'); return false;">Android Hardware Custom Recovery</a>
-        <div class="text-gray-600 sm:w-48 flex-shrink-0 truncate sm:text-right">TWRP, ADB/Fastboot, Linux</div>
-      </article>
-
-      <!-- Empty State -->
-      <div class="hidden border-b border-gray-300 py-6 px-1 text-center text-gray-500" id="empty-state">
-        NO ARTIFACTS MATCH THIS QUERY.
-      </div>
-    </div>
-  </main>
+  <!-- Footer -->
+  <footer class="mt-12 pt-6 border-t border-gray-200 text-gray-500 text-xs flex justify-between">
+    <span>© 2026 anoelabs.dev</span>
+    <span>Powered by GitHub Pages</span>
+  </footer>
 
   <script>
+    function showSection(section) {
+      // Toggle active link
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.remove('active');
+      });
+      document.getElementById('nav-' + section).classList.add('active');
+
+      // Toggle visible section
+      if (section === 'home') {
+        document.getElementById('section-home').classList.remove('hidden');
+        document.getElementById('section-portfolio').classList.add('hidden');
+        document.getElementById('section-subtitle').innerText = 'Home / Profile';
+      } else {
+        document.getElementById('section-home').classList.add('hidden');
+        document.getElementById('section-portfolio').classList.remove('hidden');
+        document.getElementById('section-subtitle').innerText = 'Archive / Portfolio';
+      }
+    }
+
     function filterArchive(category, btn) {
       // Update active button state
       document.querySelectorAll('.filter-btn').forEach(b => {
