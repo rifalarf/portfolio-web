@@ -80,7 +80,13 @@ A coding agent on the person's own computer sets box up with these steps.
 
    **ChatGPT:**
 
-   ChatGPT's custom MCP server only offers OAuth authentication — there is no API key option in its Authentication dropdown. This server uses a Bearer API key, so it cannot connect to ChatGPT directly yet. OAuth support is not available yet; until then, use Claude Code, Cursor, or a Python chatbot (all above), which accept the API key directly.
+   ChatGPT's custom MCP server only offers OAuth authentication — there is no API key option in its Authentication dropdown. This server runs its own OAuth login for that:
+
+   1. Open chatgpt.com/plugins (Plugins in ChatGPT's sidebar). Click Add, then Add custom MCP server.
+   2. Name it `box`. Under Connection, paste the Server URL above.
+   3. Under Authentication, choose **OAuth**. Check "I understand and want to continue", then Create.
+   4. ChatGPT opens the authorize page — enter your Box API key there and click Allow.
+   5. In a chat, type @ and pick box, then ask for a task.
 
 4. **Verify.** Run `curl https://mcp.anoelabs.dev/healthz` — it should print `ok`. Then check the app's MCP / tools list: box's tools (`list_spaces`, `create_space`, `call_tool`) should be there. If they are not, restart the app or start a new chat so the tools load.
 5. **Tell the person box is ready** and to start a new chat (or restart the app) so the box tools load. Also give them two or three of these prompts, word for word, to try in the new chat:

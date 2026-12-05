@@ -118,7 +118,14 @@ console.log("added box to " + file)
                 <p class="font-bold">Any other app (Codex, Gemini CLI, Claude on the web):</p>
                 <p>Add a remote MCP server / custom connector in the app's settings. Choose Streamable HTTP, name it <code>box</code>, paste the URL above, and add the header <code>Authorization: Bearer &lt;your API key&gt;</code> where the app asks for credentials.</p>
                 <p class="font-bold pt-2">ChatGPT:</p>
-                <p>ChatGPT's custom MCP server only offers OAuth authentication — there is no API key option in its Authentication dropdown. This server uses a Bearer API key, so it cannot connect to ChatGPT directly yet. OAuth support is not available yet; until then, use Claude Code, Cursor, or a Python chatbot (all above), which accept the API key directly.</p>
+                <p>ChatGPT's custom MCP server only offers OAuth authentication — there is no API key option in its Authentication dropdown. This server runs its own OAuth login for that:</p>
+                <ol class="list-decimal ml-6 space-y-1">
+                  <li>Open chatgpt.com/plugins (Plugins in ChatGPT's sidebar). Click Add, then Add custom MCP server.</li>
+                  <li>Name it <code>box</code>. Under Connection, paste the Server URL above.</li>
+                  <li>Under Authentication, choose <span class="font-bold">OAuth</span>. Check "I understand and want to continue", then Create.</li>
+                  <li>ChatGPT opens the authorize page — enter your Box API key there and click Allow.</li>
+                  <li>In a chat, type @ and pick box, then ask for a task.</li>
+                </ol>
               </div>
             </div>
           </li>
