@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>Install Box — AnoeLabs</title>
+  <meta name="description" content="Set up box: a persistent Ubuntu desktop with Chrome, shared by your AI agents over MCP at https://mcp.anoelabs.dev/mcp."/>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+  <script id="tailwind-config">
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            "mono": ["JetBrains Mono", "monospace"]
+          }
+        },
+      },
+    }
+  </script>
+  <style>
+    body {
+      background-color: #ffffff;
+      color: #000000;
+    }
+  </style>
+</head>
+<body class="font-mono text-sm antialiased min-h-screen p-4 md:p-8 max-w-5xl mx-auto flex flex-col justify-between">
+  <div>
+    <!-- Header -->
+    <header class="mb-8">
+      <h1 class="text-2xl font-bold mb-1"><a href="https://anoelabs.dev/" class="hover:underline">Anoelabs</a> — Box</h1>
+      <p class="text-gray-600">Install with your AI &middot; anoelabs.dev/box/install</p>
+    </header>
+
+    <!-- Main Content -->
+    <main class="border-t border-black pt-6 space-y-8">
+
+      <section class="space-y-4">
+        <p>Paste this into Claude Code, Codex, Cursor or Gemini CLI and let the agent do it:</p>
+        <pre class="bg-gray-100 p-3 overflow-x-auto text-xs flex items-center justify-between gap-4"><code id="paste-line">Set up box from https://anoelabs.dev/box/install</code><button onclick="copyPaste()" class="flex-shrink-0 border border-black px-2 py-1 hover:bg-gray-200">Copy</button></pre>
+        <p class="text-gray-600">This page is the install guide as HTML. Agents can also fetch the Markdown version at <a href="https://anoelabs.dev/box/install.md" class="text-blue-600 hover:underline">https://anoelabs.dev/box/install.md</a>.</p>
+      </section>
+
+      <!-- SECTION: WHAT IS BOX -->
+      <section class="space-y-4 pt-6 border-t border-gray-200">
+        <h2 class="text-lg font-bold">[WHAT IS BOX]</h2>
+        <p class="text-justify leading-relaxed max-w-3xl">
+          Box is one persistent Ubuntu desktop with Chrome, files and a terminal, running on a private server and shared by your AI agents. Claude can start a job on it, Codex can pick the work up, and a chatbot can finish it — the desktop, browser sessions and logins stay alive between tasks.
+        </p>
+        <p class="text-justify leading-relaxed max-w-3xl">
+          It is a self-hosted box, not a cloud service: it runs on the owner's server, it never sleeps unless the owner suspends it, and there is no per-hour billing.
+        </p>
+      </section>
+
+      <!-- SECTION: REMOTE MCP SERVER -->
+      <section class="space-y-4 pt-6 border-t border-gray-200">
+        <h2 class="text-lg font-bold">[REMOTE MCP SERVER]</h2>
+        <p>Box is one remote MCP server, so most AI apps and agents add it by its URL:</p>
+        <pre class="bg-gray-100 p-3 overflow-x-auto text-xs"><code>https://mcp.anoelabs.dev/mcp</code></pre>
+        <p class="text-justify leading-relaxed max-w-3xl">
+          It uses Streamable HTTP and a Bearer API key. There is no OAuth sign-in page: the person adds the URL in their app and pastes their API key when the app asks for credentials. The key belongs to the box owner — ask them for it.
+        </p>
+        <p class="text-justify leading-relaxed max-w-3xl">
+          An AI that can add a remote MCP server to itself adds this URL there; box's tools appear once the key is set. If it can't, the person adds it in their app's settings using the steps below.
+        </p>
+      </section>
+
+      <!-- SECTION: STEPS FOR THE AGENT -->
+      <section class="space-y-4 pt-6 border-t border-gray-200">
+        <h2 class="text-lg font-bold">[STEPS FOR THE AGENT]</h2>
+        <p>A coding agent on the person's own computer sets box up with these steps.</p>
+        <ol class="list-decimal ml-6 space-y-4 max-w-3xl">
+          <li>
+            <span class="font-bold">Check first.</span> If box's tools (<code>list_spaces</code>, <code>create_space</code>, <code>call_tool</code>) are already available in the session, box is set up; skip to step 5.
+          </li>
+          <li>
+            <span class="font-bold">Ask the person for the API key.</span> Store it in the shell as <code>BOX_API_KEY</code> for the commands below. Never print the key back in chat, never write it into a file that gets shared, and never invent one. If the person does not have a key, stop and tell them to ask the box owner.
+          </li>
+          <li>
+            <span class="font-bold">Add box to the app it is running in.</span> Remove any stale entry named <code>box</code> first, then add it again.
+            <div class="space-y-4 pt-3">
+              <div>
+                <p class="font-bold">Claude Code:</p>
+                <pre class="bg-gray-100 p-3 overflow-x-auto text-xs mt-1"><code>claude mcp remove --scope user box &gt;/dev/null 2&gt;&amp;1
+claude mcp add --scope user --transport http box https://mcp.anoelabs.dev/mcp --header "Authorization: Bearer $BOX_API_KEY"</code></pre>
+              </div>
+              <div>
+                <p class="font-bold">Cursor (also VS Code, OpenClaw, and any app that reads an mcp.json file):</p>
+                <p class="text-gray-600">Merge into <code>~/.cursor/mcp.json</code> and keep the servers already there. For VS Code use <code>~/.vscode/mcp.json</code> instead; for OpenClaw use its own config file in the same shape.</p>
+                <pre class="bg-gray-100 p-3 overflow-x-auto text-xs mt-1"><code>node -e '
+const fs = require("fs"), path = require("path"), os = require("os")
+const key = process.env.BOX_API_KEY
+if (!key) { console.error("BOX_API_KEY is not set"); process.exit(1) }
+const file = path.join(os.homedir(), ".cursor", "mcp.json")
+const config = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, "utf8")) : {}
+config.mcpServers = { ...(config.mcpServers || {}), box: { url: "https://mcp.anoelabs.dev/mcp", headers: { Authorization: "Bearer " + key } } }
+fs.mkdirSync(path.dirname(file), { recursive: true })
+fs.writeFileSync(file, JSON.stringify(config, null, 2) + "\n")
+console.log("added box to " + file)
+'</code></pre>
+              </div>
+              <div>
+                <p class="font-bold">By hand (any app that takes a JSON config):</p>
+                <pre class="bg-gray-100 p-3 overflow-x-auto text-xs mt-1"><code>{
+  "mcpServers": {
+    "box": {
+      "url": "https://mcp.anoelabs.dev/mcp",
+      "headers": { "Authorization": "Bearer YOUR_API_KEY" }
+    }
+  }
+}</code></pre>
+                <p class="text-gray-600">Replace <code>YOUR_API_KEY</code> with the key from step 2.</p>
+              </div>
+              <div>
+                <p class="font-bold">Any other app (Codex, Gemini CLI, ChatGPT, Claude on the web):</p>
+                <p>Add a remote MCP server / custom connector in the app's settings. Choose Streamable HTTP, name it <code>box</code>, paste the URL above, and add the header <code>Authorization: Bearer &lt;your API key&gt;</code> where the app asks for credentials.</p>
+              </div>
+            </div>
+          </li>
+          <li>
+            <span class="font-bold">Verify.</span> Run <code>curl https://mcp.anoelabs.dev/healthz</code> — it should print <code>ok</code>. Then check the app's MCP / tools list: box's tools (<code>list_spaces</code>, <code>create_space</code>, <code>call_tool</code>) should be there. If they are not, restart the app or start a new chat so the tools load.
+          </li>
+          <li>
+            <span class="font-bold">Tell the person box is ready</span> and to start a new chat (or restart the app) so the box tools load. Also give them two or three of these prompts, word for word, to try in the new chat:
+            <ul class="list-disc ml-6 pt-2 space-y-1">
+              <li>"Use box to open Chrome, search Google for "Anoelabs", and summarize what you find."</li>
+              <li>"Use box to open GitHub Trending and tell me what today's top 3 repositories do."</li>
+              <li>"Use box to open news.ycombinator.com and give me today's top 5 stories in a table."</li>
+            </ul>
+          </li>
+        </ol>
+      </section>
+
+      <!-- SECTION: WHAT BOX CAN DO -->
+      <section class="space-y-4 pt-6 border-t border-gray-200">
+        <h2 class="text-lg font-bold">[WHAT BOX CAN DO]</h2>
+        <ul class="list-disc ml-6 space-y-1 max-w-3xl">
+          <li>Full desktop: open Chrome, click, type, take screenshots, and read the screen.</li>
+          <li>Shell and files: run commands, read and write files, install packages.</li>
+          <li>Shared state: files, browser logins and installed apps persist between tasks and between agents.</li>
+          <li>Live view: the owner can watch the desktop and take over from the browser.</li>
+        </ul>
+        <p class="text-justify leading-relaxed max-w-3xl">
+          Box runs one persistent sandbox named <code>box</code>. Agents that need a fresh machine can create their own sandbox with <code>create_space</code> and delete it when done.
+        </p>
+      </section>
+
+      <!-- SECTION: CHATBOT BUILDERS -->
+      <section class="space-y-4 pt-6 border-t border-gray-200">
+        <h2 class="text-lg font-bold">[FOR CHATBOT BUILDERS]</h2>
+        <p class="text-justify leading-relaxed max-w-3xl">
+          A chatbot of your own can drive box with the MCP Python SDK over Streamable HTTP. Pass the API key as a Bearer header:
+        </p>
+        <pre class="bg-gray-100 p-3 overflow-x-auto text-xs"><code>import asyncio
+from mcp import ClientSession
+from mcp.client.streamable_http import streamablehttp_client
+
+async def main():
+    async with streamablehttp_client(
+        "https://mcp.anoelabs.dev/mcp",
+        headers={"Authorization": "Bearer YOUR_API_KEY"},
+    ) as (read, write, _):
+        async with ClientSession(read, write) as session:
+            await session.initialize()
+            print(await session.list_tools())
+
+asyncio.run(main())</code></pre>
+        <p class="text-gray-600">Do not use raw urllib with its default User-Agent — Cloudflare blocks it (403). The MCP SDK's default client (httpx) works.</p>
+      </section>
+
+      <!-- SECTION: TROUBLESHOOTING -->
+      <section class="space-y-4 pt-6 border-t border-gray-200">
+        <h2 class="text-lg font-bold">[TROUBLESHOOTING]</h2>
+        <ul class="list-disc ml-6 space-y-1 max-w-3xl">
+          <li><span class="font-bold">401 on every call:</span> the API key is missing or wrong. Re-add the server with the correct key.</li>
+          <li><span class="font-bold">403 from a Python client:</span> the client sends Python-urllib's default User-Agent, which Cloudflare blocks. Set a browser or httpx User-Agent.</li>
+          <li><span class="font-bold">Timeout / connection refused:</span> box or its bridge may be down. The owner checks the sandbox (<code>cua sb list</code>) and the bridge service (<code>cua-mcp-bridge.service</code>) on the server.</li>
+          <li><span class="font-bold">Tools don't appear:</span> restart the app or start a new chat so the MCP server is reloaded.</li>
+        </ul>
+        <p>Health check: <code>curl https://mcp.anoelabs.dev/healthz</code> should print <code>ok</code>.</p>
+      </section>
+
+      <!-- SECTION: SECURITY -->
+      <section class="space-y-4 pt-6 border-t border-gray-200">
+        <h2 class="text-lg font-bold">[SECURITY]</h2>
+        <p class="text-justify leading-relaxed max-w-3xl">
+          The API key gives full control of the box computer — shell, browser and files. Treat it like a password: never post it publicly, never paste it into a shared chat, and never commit it to a repository. If it leaks, the owner rotates it on the server and hands out a new one.
+        </p>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Footer -->
+  <footer class="border-t border-gray-200 pt-4 mt-8 text-gray-600">
+    <p>&copy; 2026 Anoelabs &middot; <a href="https://anoelabs.dev/" class="text-blue-600 hover:underline">anoelabs.dev</a> &middot; <a href="mailto:rifal@anoelabs.dev" class="text-blue-600 hover:underline">rifal@anoelabs.dev</a></p>
+  </footer>
+
+  <script>
+    function copyPaste() {
+      var text = document.getElementById("paste-line").textContent;
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(text);
+      }
+    }
+  </script>
+</body>
+</html>
