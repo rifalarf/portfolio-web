@@ -117,6 +117,14 @@ console.log("added box to " + file)
               <div>
                 <p class="font-bold">Any other app (Codex, Gemini CLI, ChatGPT, Claude on the web):</p>
                 <p>Add a remote MCP server / custom connector in the app's settings. Choose Streamable HTTP, name it <code>box</code>, paste the URL above, and add the header <code>Authorization: Bearer &lt;your API key&gt;</code> where the app asks for credentials.</p>
+                <p class="font-bold pt-2">ChatGPT, step by step:</p>
+                <ol class="list-decimal ml-6 space-y-1">
+                  <li>Open chatgpt.com/plugins (Plugins in ChatGPT's sidebar). Click Add, then Add custom MCP server.</li>
+                  <li>Name it <code>box</code>. Under Connection, paste the Server URL above.</li>
+                  <li>Under Authentication, choose <span class="font-bold">API key</span> and paste your API key. Do not leave it on "No authentication" — the server will deny access (401).</li>
+                  <li>Check "I understand and want to continue", then Create.</li>
+                  <li>In a chat, type @ and pick box, then ask for a task.</li>
+                </ol>
               </div>
             </div>
           </li>

@@ -78,6 +78,14 @@ A coding agent on the person's own computer sets box up with these steps.
 
    Add a remote MCP server / custom connector in the app's settings. Choose Streamable HTTP, name it `box`, paste the URL above, and add the header `Authorization: Bearer <your API key>` where the app asks for credentials.
 
+   **ChatGPT, step by step:**
+
+   1. Open chatgpt.com/plugins (Plugins in ChatGPT's sidebar). Click Add, then Add custom MCP server.
+   2. Name it `box`. Under Connection, paste the Server URL above.
+   3. Under Authentication, choose **API key** and paste your API key. Do not leave it on "No authentication" — the server will deny access (401).
+   4. Check "I understand and want to continue", then Create.
+   5. In a chat, type @ and pick box, then ask for a task.
+
 4. **Verify.** Run `curl https://mcp.anoelabs.dev/healthz` — it should print `ok`. Then check the app's MCP / tools list: box's tools (`list_spaces`, `create_space`, `call_tool`) should be there. If they are not, restart the app or start a new chat so the tools load.
 5. **Tell the person box is ready** and to start a new chat (or restart the app) so the box tools load. Also give them two or three of these prompts, word for word, to try in the new chat:
    - "Use box to open Chrome, search Google for "Anoelabs", and summarize what you find."
